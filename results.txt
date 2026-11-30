@@ -1,0 +1,100 @@
+Записей в CSV: 100000
+Размер CSV в байтах: 7063247
+Pager usage is off.
+ current_user | current_database 
+--------------+------------------
+ team12       | idp
+(1 row)
+
+BEGIN
+1. Внешняя таблица и проверка чтения
+psql:homework.sql:19: NOTICE:  HEADER means that each one of the data files has a header row
+CREATE EXTERNAL TABLE
+psql:homework.sql:22: NOTICE:  HEADER means that each one of the data files has a header row
+Строк во внешней таблице: 100000
+2. Внутренняя таблица
+psql:homework.sql:28: NOTICE:  HEADER means that each one of the data files has a header row
+SELECT 100000
+3. Распределение по сегментам
+ gp_segment_id | trips 
+---------------+-------
+             0 | 50357
+             1 | 49643
+(2 rows)
+
+Строк во внутренней таблице: 100000
+Перекос max/min: 1.014
+4. Поездки по часу посадки
+ pickup_hour | trips | avg_distance_miles 
+-------------+-------+--------------------
+           0 |  6461 |               3.33
+           1 |  6160 |               3.04
+           2 |  5724 |               3.10
+           3 |  4162 |               3.33
+           4 |  2374 |               3.82
+           5 |  1666 |               5.62
+           6 |  2220 |               6.02
+           7 |  3609 |               5.34
+           8 |  4422 |               4.89
+           9 |  5158 |               4.16
+          10 |  6103 |               4.14
+          11 |  7006 |               3.67
+          12 |  7708 |               3.76
+          13 |  6327 |               4.02
+          14 |  3827 |               4.38
+          15 |  3970 |               4.63
+          16 |  4149 |               4.65
+          17 |  3663 |               4.28
+          18 |  3481 |               4.44
+          19 |  3180 |               4.78
+          20 |  2742 |               4.83
+          21 |  2315 |               5.06
+          22 |  2105 |               6.19
+          23 |  1468 |               6.95
+(24 rows)
+
+5. Топ-10 зон посадки по количеству поездок
+ location_id |  borough  |             zone             | trips | revenue_usd 
+-------------+-----------+------------------------------+-------+-------------
+         132 | Queens    | JFK Airport                  |  8035 |   620416.07
+         186 | Manhattan | Penn Station/Madison Sq West |  4302 |   102142.93
+         161 | Manhattan | Midtown Center               |  4073 |   103208.12
+         138 | Queens    | LaGuardia Airport            |  3879 |   238102.51
+         237 | Manhattan | Upper East Side South        |  3360 |    63214.83
+         162 | Manhattan | Midtown East                 |  3345 |    79597.89
+          48 | Manhattan | Clinton East                 |  3104 |    79110.28
+         236 | Manhattan | Upper East Side North        |  3093 |    61046.86
+         230 | Manhattan | Times Sq/Theatre District    |  3057 |    99239.31
+         170 | Manhattan | Murray Hill                  |  2945 |    69148.65
+(10 rows)
+
+6. Дневная витрина
+SELECT 6
+ pickup_day | trips | revenue_usd | avg_distance_miles 
+------------+-------+-------------+--------------------
+ 2002-12-31 |     2 |        0.00 |               0.63
+ 2009-01-01 |     1 |        9.40 |               0.46
+ 2023-12-31 |    10 |      224.62 |               2.60
+ 2024-01-01 | 70495 |  2142721.65 |               4.23
+ 2024-01-02 | 29491 |   861406.75 |               4.15
+ 2024-01-03 |     1 |       18.00 |               1.41
+(6 rows)
+
+Сумма поездок в витрине: 100000
+Проверка строк и сегментов пройдена
+7. Статистика и уборка
+ANALYZE
+ANALYZE
+DROP FOREIGN TABLE
+COMMIT
+ external_table_removed 
+------------------------
+ t
+(1 row)
+
+ taxi_bytes | daily_bytes 
+------------+-------------
+    8552448 |      163840
+(1 row)
+
+Временный CSV удалён
